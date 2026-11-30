@@ -2,6 +2,8 @@ version: 2
 
 models:
   - name: stg_stripe__payment
+    config:
+      group: marketing
     description: >-
       One row per Stripe payment record, including unsuccessful payments.
       Converts source amount from cents to USD with numeric(16, 2) precision.

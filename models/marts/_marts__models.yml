@@ -2,6 +2,11 @@ version: 2
 
 models:
   - name: dim_customers
+    config:
+      group: marketing
+      access: public
+      contract:
+        enforced: true
     description: >-
       One row per shop customer, including customers with no orders. Summarizes
       all orders regardless of order status and their successful Stripe payment
@@ -10,6 +15,9 @@ models:
     columns:
       - name: customer_id
         data_type: number
+        constraints:
+          - type: not_null
+          - type: primary_key
         description: Shop customer identifier; the primary key at the customer grain.
         data_tests:
           - unique
@@ -32,14 +40,77 @@ models:
         description: Latest order_date across the customer's orders, including returns; null when the customer has no orders.
       - name: number_of_orders
         data_type: number
+        constraints:
+          - type: check
+            expression: "number_of_orders >= 0"
         description: Count of the customer's order identifiers across all statuses; coalesced to zero for customers without orders.
         data_tests:
           - not_null
       - name: lifetime_value
-        data_type: number
+        data_type: number(38, 2)
         description: Sum of successful Stripe payment amounts in USD across the customer's orders; null for customers without orders, and zero for orders without successful payments. No separate refund adjustment is applied.
+    latest_version: 2
+    versions:
+      - v: 1
+        defined_in: dim_customers
+      - v: 2
+        columns:
+          - include: all
+            exclude: [number_of_orders]
+          - name: order_count
+            data_type: number
+            description: Count of all customer orders; renamed from number_of_orders in v1. Zero for customers without orders.
+            constraints:
+              - type: check
+                expression: "order_count >= 0"
+            data_tests:
+              - not_null
+
+  - name: downstream_model
+    description: Training consumer of the latest dim_customers version, demonstrating that an unpinned ref resolves to v2 and exposes order_count.
+    config:
+      group: marketing
+    columns:
+      - name: customer_id
+        description: Customer identifier inherited from the latest customer dimension.
+        data_tests:
+          - unique
+          - not_null
+      - name: first_name
+        description: Customer first name from the latest customer dimension.
+      - name: last_name
+        description: Customer last name from the latest customer dimension.
+      - name: first_order_date
+        description: First order date from the latest customer dimension.
+      - name: most_recent_order_date
+        description: Most recent order date from the latest customer dimension.
+      - name: order_count
+        description: Customer order count using the v2 column name.
+        data_tests:
+          - not_null
+      - name: lifetime_value
+        description: Successful Stripe payment total in USD inherited from the customer dimension.
+
+  - name: fct_monthly_orders
+    description: One row per month containing orders, counting all statuses. Monthly microbatches automatically filter staged orders by order_date; empty months have no row. A one-batch lookback reprocesses the preceding month. Backfill older source corrections explicitly.
+    columns:
+      - name: order_month
+        data_type: date
+        description: First calendar day of the month in which orders were placed; microbatch event time and monthly grain key.
+        data_tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        data_type: number
+        description: Number of order identifiers in the month across all statuses, including returns.
+        data_tests:
+          - not_null
+
 
   - name: fct_orders
+    config:
+      group: marketing
+      access: public
     description: >-
       One row per shop order with the sum of its successful Stripe payments in
       USD. Retains every shop order regardless of status, including orders
@@ -149,3 +220,7 @@ models:
       - name: max_collector_tstamp
         data_type: timestamp_ntz
         description: Latest collector_tstamp across all staged events sharing page_view_id; null if no aggregate joins.
+      - name: page_view_date
+        data_type: date
+        description: Calendar date of page_view_start, derived from the earliest related event timestamp; null when no aggregate joins. append_new_columns does not backfill existing rows outside the incremental window.
+

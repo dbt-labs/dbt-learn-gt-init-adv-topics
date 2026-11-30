@@ -2,6 +2,9 @@ version: 2
 
 models:
   - name: stg_jaffle_shop__customers
+    config:
+      group: marketing
+      access: private
     description: >-
       One row per Jaffle Shop customer, with the source identifier renamed for
       joins to orders. Includes customers who have never placed an order.
@@ -22,6 +25,8 @@ models:
   - name: stg_jaffle_shop__orders
     config:
       event_time: order_date
+      group: marketing
+      access: private
     description: >-
       One row per shop order, retaining all order statuses, including returns.
       Renames source identifiers and preserves the ingestion timestamp.
@@ -58,6 +63,12 @@ models:
                   - return_pending
                   - placed
                   - shipped
+      - name: is_returned
+        data_type: boolean
+        description: True for returned or return_pending orders; false for other non-null statuses.
+        data_tests:
+          - not_null
+
       - name: _etl_loaded_at
         data_type: timestamp_ntz
         description: Source ingestion timestamp used by the orders source-freshness configuration; not the order placement time.
