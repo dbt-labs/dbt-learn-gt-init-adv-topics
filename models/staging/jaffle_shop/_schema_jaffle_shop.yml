@@ -20,6 +20,8 @@ models:
         description: Customer family name as supplied by the source, without normalization.
 
   - name: stg_jaffle_shop__orders
+    config: 
+      event_time: order_date
     description: >-
       One row per Jaffle Shop order, including all source statuses. Renames the
       order and customer identifiers and retains the source load timestamp.
