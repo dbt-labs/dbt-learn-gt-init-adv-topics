@@ -6,7 +6,8 @@ select
     first_order_date,
     most_recent_order_date,
     lifetime_value
-from {{ ref('dim_customers') }}
+from {{ ref('dim_customers', v=1) }}
+
 where number_of_orders is null
     or number_of_orders < 0
     or (
