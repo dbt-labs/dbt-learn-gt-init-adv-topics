@@ -3,6 +3,8 @@ version: 2
 models:
   - name: stg_stripe__payment
     description: One row per Stripe payment record, including successful and failed payments, with source amounts converted from cents to USD.
+    config:
+      group: marketing
     columns:
       - name: amount_usd
         data_type: number
@@ -29,6 +31,7 @@ models:
               arguments:
                 to: ref('stg_jaffle_shop__orders')
                 field: order_id
+
       - name: payment_method
         data_type: varchar
         description: Method used for the payment, including credit cards, bank transfers, gift cards, and coupons.
