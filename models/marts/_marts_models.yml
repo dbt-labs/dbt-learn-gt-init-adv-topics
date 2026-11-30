@@ -19,6 +19,9 @@ models:
         data_type: date
       - name: number_of_orders
         data_type: number
+        constraints:
+          - type: check
+            expression: "number_of_orders >= 0"
       - name: lifetime_value
         data_type: number(38, 2)
         description: Total successful payment amount in US dollars across the customer's orders; null for customers with no orders.
