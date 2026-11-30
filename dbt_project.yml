@@ -37,9 +37,13 @@ vars:
 models:
   jaffle_shop:
     staging:
-      +materialized: view
+      +materialized: "{{ env_var('DBT_MATERIALIZATION', 'view') }}"
+      +schema: staging
     marts:
       +materialized: table
+      +database: reporting
       +tags: ['marts']
 
-    
+dbt-cloud:
+  project-id: '618544'
+  defer-env-id: '505825'
