@@ -3,6 +3,9 @@ version: 2
 models:
   - name: fct_orders
     description: One row per Jaffle Shop order, enriched with the sum of successful Stripe payment amounts in USD; orders without successful payments have zero amount.
+    config:
+      group: marketing
+      access: public
     columns:
       - name: order_id
         data_type: number
@@ -29,6 +32,9 @@ models:
 
   - name: dim_customers
     description: One row per Jaffle Shop customer, including customers without orders, with lifetime order counts and successful-payment totals.
+    config:
+      group: marketing
+      access: public
     columns:
       - name: customer_id
         data_type: number
