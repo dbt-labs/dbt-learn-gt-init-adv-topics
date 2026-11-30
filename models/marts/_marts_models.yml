@@ -25,6 +25,20 @@ models:
       - name: lifetime_value
         data_type: number(38, 2)
         description: Total successful payment amount in US dollars across the customer's orders; null for customers with no orders.
+    versions:
+      - v: 1
+        defined_in: dim_customers
+        deprecation_date: 2026-12-31
+        config:
+          alias: dim_customers
+      - v: 2
+        defined_in: dim_customers_v2
+        columns:
+          - include: all
+            exclude: [number_of_orders]
+          - name: order_count
+            data_type: number
+
 
   - name: fct_orders
     description: One record per order 
