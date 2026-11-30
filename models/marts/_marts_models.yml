@@ -1,11 +1,54 @@
 models:
   - name: dim_customers
     description: One record per customer with their order summary
+    latest_version: 2
     config:
       group: marketing
       access: public
+      contract:
+        enforced: true
+    columns:
+      - name: customer_id
+        data_type: number
+        constraints:
+          - type: not_null
+          - type: primary_key
+      - name: first_name
+        data_type: varchar
+      - name: last_name
+        data_type: varchar
+      - name: first_order_date
+        data_type: date
+      - name: most_recent_order_date
+        data_type: date
+      - name: number_of_orders
+        data_type: number
+        constraints:
+          - type: check
+            expression: "number_of_orders >= 0"
+      - name: lifetime_value
+        data_type: number(38, 2)
+        description: >-
+          Total successful payments in USD across all of the customer's orders.
+          Null for customers with no orders.
+    versions:
+      - v: 1
+        defined_in: dim_customers
+        deprecation_date: 2026-12-31
+        config:
+          alias: dim_customers
+      - v: 2
+        defined_in: dim_customers_v2
+        columns:
+          - include: all
+            exclude: [number_of_orders]
+          - name: order_count
+            data_type: number
+
   - name: fct_orders
     description: One record per order 
     config:
       group: marketing
       access: public
+
+    

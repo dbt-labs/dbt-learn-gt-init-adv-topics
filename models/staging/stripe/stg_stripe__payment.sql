@@ -1,3 +1,8 @@
+{{
+    config(
+        schema='stripe'
+    )
+}}
 with 
 
 source as (
