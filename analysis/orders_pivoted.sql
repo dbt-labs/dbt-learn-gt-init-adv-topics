@@ -1,11 +1,14 @@
--- analyses/orders_pivoted.sql
+{{ config(group='marketing') }}
 
-{% set payment_methods = ['bank_transfer', 'coupon', 'credit_card', 'gift_card'] %}
- 
+{%- set payment_methods = dbt_utils.get_column_values(
+    table=ref('stg_stripe__payment'),
+    column='payment_method'
+) -%}
+
 with payments as (
     select * from {{ ref('stg_stripe__payment') }}
 ),
- 
+
 pivoted as (
     select
         order_id,
@@ -16,5 +19,5 @@ pivoted as (
     from payments
     group by 1
 )
- 
+
 select * from pivoted

@@ -9,7 +9,10 @@
 with events as (
     select * from {{ ref('stg_snowplow__events') }}
     {% if is_incremental() %}
-    where collector_tstamp >= (select max(max_collector_tstamp) from {{ this }})
+    where collector_tstamp >= (
+        select dateadd('day', -3, max(max_collector_tstamp))
+        from {{ this }}
+    )
     {% endif %}
 ),
 
@@ -29,7 +32,12 @@ aggregated_page_events as (
 ),
 
 joined as (
-    select *
+    select
+        page_views.*,
+        aggregated_page_events.approx_time_on_page,
+        aggregated_page_events.page_view_start,
+        aggregated_page_events.max_collector_tstamp,
+        aggregated_page_events.page_view_start::date as page_view_date
     from page_views
     left join aggregated_page_events using (page_view_id)
 )

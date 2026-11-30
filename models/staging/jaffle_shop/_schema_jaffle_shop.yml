@@ -1,11 +1,9 @@
-version: 2
-
 models:
   - name: stg_jaffle_shop__customers
     description: One row per Jaffle Shop customer, with the source identifier renamed for downstream joins.
     config:
       group: marketing
-      access: protected
+      access: private
     columns:
       - name: customer_id
         description: Customer identifier from the source customers table; the join key for customer orders.
@@ -20,9 +18,9 @@ models:
   - name: stg_jaffle_shop__orders
     description: One row per Jaffle Shop order, retaining its source status and ingestion timestamp.
     config:
-      event_time: order_date
       group: marketing
-      access: protected
+      access: private
+      event_time: order_date
     columns:
       - name: order_id
         description: Source order identifier used to join orders to Stripe payments.
@@ -38,18 +36,26 @@ models:
                 to: ref('stg_jaffle_shop__customers')
                 field: customer_id
       - name: order_date
-        description: Date of the order as recorded in the source application.
+        description: Date the order was placed
+        data_tests:
+          - date_greater_than:
+              arguments:
+                date_field: '2018-01-01'
+              config:
+                severity: error
       - name: status
-        description: Source order lifecycle status; retained for operational and fulfillment analysis.
+        description: Source order lifecycle status; retained for existing consumers.
+      - name: order_status
+        description: Order lifecycle status, aliased from the source status.
         data_tests:
           - accepted_values:
               arguments:
-                values:
-                  - returned
-                  - completed
-                  - return_pending
-                  - placed
-                  - shipped
+                values: [placed, shipped, completed, return_pending, returned]
+          - dbt_utils.not_accepted_values:
+              arguments:
+                values: [failed]
+      - name: is_returned
+        description: Whether the order is returned or pending return.
       - name: _etl_loaded_at
         description: Source ingestion timestamp used by the orders source freshness configuration.
 

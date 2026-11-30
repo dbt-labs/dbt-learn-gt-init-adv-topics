@@ -3,6 +3,9 @@ version: 2
 models:
   - name: stg_stripe__payment
     description: One row per Stripe payment attempt, including unsuccessful attempts; source amounts in cents are converted to USD with two decimal places.
+    config:
+      group: marketing
+
     columns:
       - name: amount_usd
         data_type: number

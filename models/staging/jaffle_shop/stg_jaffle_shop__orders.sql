@@ -13,6 +13,9 @@ renamed as (
         user_id as customer_id,
         order_date,
         status,
+        status as order_status,
+        status in ('returned', 'return_pending') as is_returned,
+
         _etl_loaded_at
 
     from source
