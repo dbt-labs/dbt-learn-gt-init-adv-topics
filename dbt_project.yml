@@ -36,6 +36,8 @@ vars:
 
 models:
   jaffle_shop:
-    +materialized: view
-
+    +materialized: "{{env_var('DBT_MATERIALIZATION', 'view')}}"
+    
+on-run-end: 
+  - "{{ log_dbt_run() }}"
     

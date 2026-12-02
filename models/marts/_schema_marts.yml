@@ -3,6 +3,9 @@ version: 2
 models:
   - name: fct_orders
     description: One row per order, across all order statuses, enriched with the sum of successful payment amounts in US dollars. Orders without successful payments have amount_usd equal to zero; this is not net revenue after returns.
+    config:
+      group: marketing
+      access: public
     columns:
       - name: order_id
         data_type: number
@@ -33,6 +36,11 @@ models:
 
   - name: dim_customers
     description: One row per source customer, including customers with no orders, enriched with order-history dates, order count, and successful-payment lifetime value. Order history includes every order status.
+    config:
+      group: marketing
+      access: public
+      contract:
+        enforced: true
     data_tests:
       - dbt_utils.expression_is_true:
           arguments:

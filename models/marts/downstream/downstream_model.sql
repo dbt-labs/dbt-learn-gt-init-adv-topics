@@ -1,0 +1,1 @@
+SELECT * FROM {{ ref('dim_customers', v=2) }}; 

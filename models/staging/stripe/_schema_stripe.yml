@@ -3,6 +3,8 @@ version: 2
 models:
   - name: stg_stripe__payment
     description: One row per source payment record, including successful and failed attempts. Source amounts in cents are converted to US dollars with two decimal places.
+    config:
+      group: marketing
     columns:
       - name: amount_usd
         data_type: number
