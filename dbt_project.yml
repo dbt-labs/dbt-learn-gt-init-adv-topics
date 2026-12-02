@@ -34,6 +34,10 @@ vars:
 # as tables. These settings can be overridden in the individual model files
 # using the `{{ config(...) }}` macro.
 
+# dbt_project.yml (add at the top level)
+on-run-end:
+  - "{{ log_dbt_run() }}"
+
 models:
   jaffle_shop:
     staging:

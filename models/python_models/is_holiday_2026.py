@@ -2,7 +2,7 @@ import holidays
  
  
 def model(dbt, session):
-    # Python models don't use Jinja: dbt.config() replaces {{ config() }}
+    # Python models use dbt.config() for configuration.
     # Python models must be materialized as table or incremental,
     # and every third-party library must be listed in packages
     dbt.config(
@@ -10,7 +10,7 @@ def model(dbt, session):
         packages=["pandas", "holidays"]
     )
  
-    # dbt.ref() replaces {{ ref() }} and creates the DAG edge
+    # dbt.ref() references an upstream model and creates the DAG edge.
     df = dbt.ref("date_spine").to_pandas()
  
     country_holidays = holidays.country_holidays("US")
