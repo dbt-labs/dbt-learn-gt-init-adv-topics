@@ -45,5 +45,7 @@ models:
     marts:
       +materialized: table
       +tags: ['marts']
+      +grants:
+          select: ['ROLE_WORKSHOP_JCIRA_56A56D']
 
     
