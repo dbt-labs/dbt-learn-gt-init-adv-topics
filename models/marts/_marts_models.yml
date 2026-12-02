@@ -1,4 +1,11 @@
 models:
+  - name: fct_orders_dynamic
+    description: snapshot example
+    config:
+      group: marketing
+      access: public
+  
+  
   - name: dim_customers
     description: One record per customer with their order summary
     latest_version: 2

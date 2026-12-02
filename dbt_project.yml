@@ -44,4 +44,5 @@ models:
       +tags: ['marts']
       +database: reporting
 
-    
+on-run-end:
+  - "{{ log_dbt_run() }}"
