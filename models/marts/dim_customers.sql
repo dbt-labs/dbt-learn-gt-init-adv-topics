@@ -21,7 +21,7 @@ orders as (
         order_id,
         customer_id,
         order_date,
-        status,
+        order_status,
         _etl_loaded_at
 
     from {{ ref('stg_jaffle_shop__orders') }}
