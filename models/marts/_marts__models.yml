@@ -1,0 +1,17 @@
+# models/marts/_marts__models.yml
+models:
+  - name: dim_customers
+    description: One record per customer
+    columns:
+      - name: customer_id
+        description: Primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        description: Count of orders placed by the customer (0 if none)
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
