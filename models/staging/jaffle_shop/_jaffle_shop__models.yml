@@ -33,7 +33,18 @@ models:
           - accepted_values:
               arguments:
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
+          - dbt_utils.not_accepted_values:
+              arguments:
+                values: ['failed']
       - name: order_date
         description: Date the order was placed (YYYY-MM-DD)
+        data_tests:
+          - date_greater_than:
+              arguments:
+                date_field: "2018-01-01"
+              config:
+                severity: error
+                error_if: ">=50"
+                warn_if: ">0"
       - name: _etl_loaded_at
         description: Timestamp when the record was loaded into the source table (ISO 8601)
