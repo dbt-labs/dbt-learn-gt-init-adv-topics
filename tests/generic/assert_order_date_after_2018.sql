@@ -1,2 +1,0 @@
--- tests/assert_order_date_after_2018.sql
--- Assumption: no Jaffle Shop order is dated before 2018
