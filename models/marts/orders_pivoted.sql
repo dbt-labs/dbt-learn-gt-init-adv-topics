@@ -1,4 +1,3 @@
--- analyses/orders_pivoted.sql
 {%- set payment_methods = dbt_utils.get_column_values(
         table=ref('stg_stripe__payment'),
         column='payment_method'
@@ -19,3 +18,4 @@ pivoted as (
     group by 1
 )
  
+select * from pivoted
