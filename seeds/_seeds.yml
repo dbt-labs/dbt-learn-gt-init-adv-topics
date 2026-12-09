@@ -1,0 +1,8 @@
+seeds:
+- name: countries
+  description: Lookup of country codes to country names
+  columns:
+    - name: country_code
+      data_tests:
+        - unique
+        - not_null
