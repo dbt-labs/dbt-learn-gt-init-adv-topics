@@ -1,0 +1,34 @@
+models:
+  - name: dim_customers
+    description: One record per customer
+    columns:
+      - name: customer_id
+        description: Primary key
+        data_tests:
+          - unique
+          - not_null
+      - name: number_of_orders
+        description: Count of orders placed by the customer (0 if none)
+        data_tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                inclusive: true
+
+unit_tests:
+  - name: test_dim_customers_counts_orders
+    description: "Counts orders per customer; customers without orders get 0"
+    model: dim_customers
+    given:
+      - input: ref('stg_jaffle_shop__customers')
+        rows:
+          - {customer_id: 1, first_name: Ana}
+          - {customer_id: 2, first_name: Ben}
+      - input: ref('stg_jaffle_shop__orders')
+        rows:
+          - {order_id: 10, customer_id: 1, order_date: '2018-01-01'}
+          - {order_id: 11, customer_id: 1, order_date: '2018-01-05'}
+    expect:
+      rows:
+        - {customer_id: 1, number_of_orders: 2}
+        - {customer_id: 2, number_of_orders: 0}
