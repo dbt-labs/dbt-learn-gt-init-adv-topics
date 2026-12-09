@@ -14,6 +14,8 @@ models:
  
   - name: stg_jaffle_shop__orders
     description: One record per order
+    config:
+      event_time: order_date
     columns:
       - name: order_id
         description: Primary key. Integer identifier of the order from the source table
