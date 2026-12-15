@@ -40,4 +40,10 @@ models:
       +materialized: view
     marts:
       +materialized: table
-    
+    models:
+  jaffle_shop:
+    staging:
+      +materialized: "{{ env_var('DBT_MATERIALIZATION', 'view') }}"
+      +schema: staging
+    marts:
+      +materialized: table
