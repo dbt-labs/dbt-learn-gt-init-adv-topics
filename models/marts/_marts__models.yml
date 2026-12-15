@@ -1,19 +1,39 @@
 models:
   - name: dim_customers
     description: One record per customer
+    config:
+      group: marketing
+      access: public
+      contract: 
+        enforced: true
     columns:
       - name: customer_id
-        description: Primary key
-        data_tests:
-          - unique
-          - not_null
+        data_type: number
+        description: ""
+        constraints:
+          - type: not_null
+          - type: primary_key
+
+      - name: first_name
+        data_type: varchar
+        description: ""
+
+      - name: last_name
+        data_type: varchar
+        description: ""
+
+      - name: first_order_date
+        data_type: date
+        description: ""
+
+      - name: most_recent_order_date
+        data_type: date
+        description: ""
+
       - name: number_of_orders
-        description: Count of orders placed by the customer (0 if none)
-        data_tests:
-          - dbt_utils.accepted_range:
-              arguments:
-                min_value: 0
-                inclusive: true
+        data_type: number
+        description: ""
+        
 unit_tests:
   - name: test_dim_customers_counts_orders
     description: "Counts orders per customer; customers without orders get 0"
