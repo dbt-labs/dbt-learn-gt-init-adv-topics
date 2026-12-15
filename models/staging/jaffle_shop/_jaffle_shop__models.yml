@@ -1,6 +1,9 @@
 models:
   - name: stg_jaffle_shop__customers
     description: One record per customer
+    config:
+      group: marketing
+      access: public
     columns:
       - name: customer_id
         description: Primary key. Integer identifier of the customer from the source table
@@ -14,6 +17,9 @@ models:
  
   - name: stg_jaffle_shop__orders
     description: One record per order
+    config:
+      group: marketing
+      access: protected
     columns:
       - name: order_id
         description: Primary key. Integer identifier of the order from the source table
