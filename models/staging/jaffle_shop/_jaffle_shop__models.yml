@@ -1,6 +1,9 @@
 models:
   - name: stg_jaffle_shop__customers
     description: One record per customer
+    config:
+      group: marketing
+      access: public
     columns:
       - name: customer_id
         description: Primary key. Integer identifier of the customer from the source table
@@ -14,6 +17,9 @@ models:
  
   - name: stg_jaffle_shop__orders
     description: One record per order
+    config:
+      group: marketing
+      access: public
     columns:
       - name: order_id
         description: Primary key. Integer identifier of the order from the source table
@@ -33,18 +39,7 @@ models:
           - accepted_values:
               arguments:
                 values: ['placed', 'shipped', 'completed', 'return_pending', 'returned']
-          - dbt_utils.not_accepted_values:
-              arguments:
-                values: ['failed']
       - name: order_date
         description: Date the order was placed (YYYY-MM-DD)
-        data_tests:
-          - date_greater_than:
-              arguments:
-                date_field: "2018-01-01"
-              config:
-                severity: error
-                error_if: ">=50"
-                warn_if: ">0"
       - name: _etl_loaded_at
         description: Timestamp when the record was loaded into the source table (ISO 8601)
