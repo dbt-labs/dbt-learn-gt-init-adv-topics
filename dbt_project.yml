@@ -42,4 +42,5 @@ models:
     marts:
       +materialized: table
 
-    
+on-run-end:
+  - "{{ log_dbt_run() }}"

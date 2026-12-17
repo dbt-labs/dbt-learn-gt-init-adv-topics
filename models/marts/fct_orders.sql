@@ -1,3 +1,7 @@
+{{ config(
+    post_hook="grant select on {{ this }} to role ROLE_WORKSHOP_TPAULY_29D7B5"
+) }}
+
 with orders as  (
     select * from {{ ref('stg_jaffle_shop__orders' )}}
 ),
