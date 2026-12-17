@@ -41,5 +41,7 @@ models:
       +schema: staging
     marts:
       +materialized: table
+      +database: reporting
+
 
     
