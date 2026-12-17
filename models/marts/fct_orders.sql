@@ -1,3 +1,7 @@
+-- models/marts/fct_orders.sql (top of the file)
+{{ config(
+    post_hook="grant select on {{ this }} to role ROLE_WORKSHOP_KKASAM_1AB2A7"
+) }}
 with orders as  (
     select * from {{ ref('stg_jaffle_shop__orders' )}}
 ),

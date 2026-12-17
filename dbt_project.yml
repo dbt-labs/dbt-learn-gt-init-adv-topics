@@ -47,3 +47,7 @@ models:
       +schema: staging
     marts:
       +materialized: table
+      +database: reporting
+
+on-run-end:
+  - "{{ log_dbt_run() }}"
