@@ -41,7 +41,11 @@ models:
       +schema: staging_training_as
     marts:
       +materialized: table
+      +database: reporting
+      +grants:
+        select: [ROLE_WORKSHOP_ASYED_989705]
 
-
+on-run-end:
+  - "{{ log_dbt_run() }}"
 
     
