@@ -1,0 +1,14 @@
+models:
+  - name: stg_jaffle_shop__orders
+    description: filter data on orders
+    columns:
+      - name: order_date
+        description: filter on order_date for valid records
+        data_tests:
+          - date_greater:
+              arguments: 
+                date_field: '2019-01-01'
+              config: 
+                severity: error
+                error_if: ">50"
+                warn_if: ">0"
