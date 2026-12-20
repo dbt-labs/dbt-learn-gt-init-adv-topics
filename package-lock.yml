@@ -5,4 +5,4 @@ packages:
   - name: codegen
     package: dbt-labs/codegen
     version: 0.14.1
-sha1_hash: d1856a4b196f3c14f8831407eb0973bb44326ba6
+sha1_hash: 1b7dc8b21b76d2d70ee08b4e05c1128121fab476

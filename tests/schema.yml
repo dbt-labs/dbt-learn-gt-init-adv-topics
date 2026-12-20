@@ -1,0 +1,3 @@
+data_tests:
+  - name: assert_total_payment_positive
+    description: check whether total payment by order id is greater than 0

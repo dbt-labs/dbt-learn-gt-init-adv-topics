@@ -1,0 +1,35 @@
+sources:
+  - name: jaffle_shop_k
+    description: jaffle shop connection
+    database: raw
+    schema: jaffle_shop
+    tables:
+      - name: customers
+        description: raw data for customers
+        config: 
+          freshness: null
+        columns:
+          - name: id
+            description: unique customer id for each in the data
+
+
+      - name: orders
+        description: raw data for orders
+        columns:
+          - name: id
+            description: each order contains a unique id
+            data_tests: [unique, not_null]
+          - name : status
+            description: status can change over time
+            data_tests:
+              - accepted_values:
+                  arguments: 
+                    values: ['returned','shipped','completed','placed', 'return_pending']
+        config: 
+          freshness: 
+            warn_after: {count: 24, period: hour}
+            error_after: {count: 200, period: hour}
+          loaded_at_field: _etl_loaded_at
+
+            
+
